@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNG AI Video Search</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0d1117;
+color:white;
+min-height:100vh;
+}
+
+header{
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+background:#161b22;
+border-bottom:1px solid #30363d;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:30px;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.search-box input{
+flex:1;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:16px;
+background:#161b22;
+color:white;
+}
+
+.search-box button{
+padding:15px 30px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:#238636;
+color:white;
+font-weight:bold;
+}
+
+.filters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-bottom:25px;
+}
+
+select,input[type="date"]{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#161b22;
+color:white;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-bottom:30px;
+}
+
+.card{
+background:#161b22;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.card h2{
+font-size:28px;
+margin-top:10px;
+}
+
+.results{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(350px,1fr));
+gap:20px;
+}
+
+.video-card{
+background:#161b22;
+border-radius:15px;
+overflow:hidden;
+transition:.3s;
+}
+
+.video-card:hover{
+transform:translateY(-5px);
+}
+
+.video-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.video-content{
+padding:15px;
+}
+
+.video-title{
+font-size:18px;
+font-weight:600;
+margin-bottom:10px;
+}
+
+.video-info{
+font-size:14px;
+color:#9ca3af;
+}
+
+footer{
+margin-top:50px;
+padding:20px;
+text-align:center;
+background:#161b22;
+}
+
+.dark-toggle{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:24px;
+background:#238636;
+color:white;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+🇵🇬 PNG AI Video Search Engine
+</header>
+
+<div class="container">
+
+<div class="search-box">
+<input type="text" id="searchInput"
+placeholder="Search PNG videos, news, sports, education...">
+<button onclick="searchVideos()">Search</button>
+</div>
+
+<div class="filters">
+
+<select id="region">
+<option>All Regions</option>
+<option>Highlands Region</option>
+<option>Momase Region</option>
+<option>Southern Region</option>
+<option>New Guinea Islands</option>
+</select>
+
+<select id="province">
+
+<option>All Provinces</option>
+
+<option>Central</option>
+<option>Chimbu</option>
+<option>East New Britain</option>
+<option>East Sepik</option>
+<option>Eastern Highlands</option>
+<option>Enga</option>
+<option>Gulf</option>
+<option>Hela</option>
+<option>Jiwaka</option>
+<option>Madang</option>
+<option>Manus</option>
+<option>Milne Bay</option>
+<option>Morobe</option>
+<option>National Capital District</option>
+<option>New Ireland</option>
+<option>Oro</option>
+<option>Sandaun</option>
+<option>Southern Highlands</option>
+<option>West New Britain</option>
+<option>Western</option>
+<option>Western Highlands</option>
+<option>Bougainville</option>
+
+</select>
+
+<input type="date">
+<input type="date">
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+<p>Total Searches</p>
+<h2 id="searchCount">0</h2>
+</div>
+
+<div class="card">
+<p>Videos Found</p>
+<h2>25</h2>
+</div>
+
+<div class="card">
+<p>AI Confidence</p>
+<h2>98%</h2>
+</div>
+
+</div>
+
+<h2 style="margin-bottom:20px;">
+Search Results
+</h2>
+
+<div class="results" id="results">
+
+<div class="video-card">
+
+<img src="https://picsum.photos/600/300">
+
+<div class="video-content">
+
+<div class="video-title">
+PNG News Update
+</div>
+
+<div class="video-info">
+EMTV • 5,000 Views • 2 Days Ago
+</div>
+
+</div>
+
+</div>
+
+<div class="video-card">
+
+<img src="https://picsum.photos/601/300">
+
+<div class="video-content">
+
+<div class="video-title">
+Morobe Development Project
+</div>
+
+<div class="video-info">
+Government Channel • 10,000 Views
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+PNG AI Search Engine © 2026
+</footer>
+
+<button class="dark-toggle" onclick="toggleMode()">
+🌙
+</button>
+
+<script>
+
+let searches = 0;
+
+function searchVideos(){
+
+const query =
+document.getElementById("searchInput").value;
+
+if(query===""){
+alert("Enter search term");
+return;
+}
+
+searches++;
+
+document.getElementById("searchCount")
+.innerHTML = searches;
+
+alert(
+"Frontend ready.\n\nBackend API will be connected next week."
+);
+
+}
+
+function toggleMode(){
+
+if(document.body.style.background=="white"){
+
+document.body.style.background="#0d1117";
+document.body.style.color="white";
+
+}else{
+
+document.body.style.background="white";
+document.body.style.color="black";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
